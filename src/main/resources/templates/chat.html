@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" th:href="@{/style.css}">
+  <title th:text="${staff ? 'Hộp thư hỗ trợ' : 'Chat với nhân viên'}"></title>
+  <script defer src="/webjars/sockjs-client/1.6.1/dist/sockjs.min.js"></script>
+  <script defer src="/webjars/stomp__stompjs/7.1.1/bundles/stomp.umd.min.js"></script>
+  <script defer src="/chat.js"></script>
+</head>
+<body>
+<main class="chat">
+  <a href="/">← Trang chủ</a>
+  <section>
+    <header>
+      <h1 th:text="${staff ? 'Hộp thư hỗ trợ' : 'Nhân viên hỗ trợ'}"></h1>
+      <span id="status" role="status">Đang kết nối…</span>
+    </header>
+    <label th:if="${staff}">Cuộc trò chuyện
+      <select id="rooms" disabled><option value="">Đang chờ khách hàng…</option></select>
+    </label>
+    <label th:unless="${staff}">Tên của bạn
+      <input form="compose" id="customer" maxlength="50" required placeholder="Nhập họ tên" autocomplete="name">
+    </label>
+    <div id="messages" role="log" aria-label="Tin nhắn">
+      <p th:text="${staff ? 'Tin nhắn mới sẽ hiển thị tại đây.' : 'Xin chào! Bạn cần hỗ trợ điều gì?'}"></p>
+    </div>
+    <form id="compose">
+      <input id="content" aria-label="Nội dung tin nhắn" required maxlength="1000" placeholder="Nhập tin nhắn…" autocomplete="off">
+      <button disabled>Gửi ➤</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>
